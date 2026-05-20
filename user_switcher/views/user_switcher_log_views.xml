@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="view_user_switcher_log_list" model="ir.ui.view">
+        <field name="name">user.switcher.log.list</field>
+        <field name="model">user.switcher.log</field>
+        <field name="arch" type="xml">
+            <tree string="Registro de Impersonaciones"
+                  decoration-success="state == 'restored'"
+                  decoration-warning="state == 'active'">
+                <field name="admin_user_id" string="Administrador"/>
+                <field name="target_user_id" string="Usuario Accedido"/>
+                <field name="switch_date" string="Inicio"/>
+                <field name="restore_date" string="Fin"/>
+                <field name="duration" string="Duración"/>
+                <field name="ip_address" string="Dirección IP"/>
+                <field name="state" string="Estado" widget="badge"
+                       decoration-success="state == 'restored'"
+                       decoration-warning="state == 'active'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="view_user_switcher_log_form" model="ir.ui.view">
+        <field name="name">user.switcher.log.form</field>
+        <field name="model">user.switcher.log</field>
+        <field name="arch" type="xml">
+            <form string="Registro de Impersonación" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="admin_user_id" readonly="1"/>
+                            <span> → </span>
+                            <field name="target_user_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Sesión">
+                            <field name="switch_date" string="Inicio de Sesión" readonly="1"/>
+                            <field name="restore_date" string="Fin de Sesión" readonly="1"/>
+                            <field name="duration" string="Duración" readonly="1"/>
+                            <field name="state" string="Estado" readonly="1" widget="badge"/>
+                        </group>
+                        <group string="Detalles Técnicos">
+                            <field name="ip_address" string="Dirección IP" readonly="1"/>
+                            <field name="session_token" string="Token Original" readonly="1" password="True"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda -->
+    <record id="view_user_switcher_log_search" model="ir.ui.view">
+        <field name="name">user.switcher.log.search</field>
+        <field name="model">user.switcher.log</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Impersonaciones">
+                <field name="admin_user_id" string="Administrador"/>
+                <field name="target_user_id" string="Usuario Accedido"/>
+                <filter string="Sesiones Activas" name="active" domain="[('state', '=', 'active')]"/>
+                <filter string="Sesiones Restauradas" name="restored" domain="[('state', '=', 'restored')]"/>
+                <separator/>
+                <filter string="Hoy" name="today" domain="[('switch_date', '>=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <group expand="1" string="Agrupar Por">
+                    <filter string="Administrador" name="group_admin" context="{'group_by': 'admin_user_id'}"/>
+                    <filter string="Usuario Accedido" name="group_target" context="{'group_by': 'target_user_id'}"/>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Fecha" name="group_date" context="{'group_by': 'switch_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción principal del log -->
+    <record id="action_user_switcher_log" model="ir.actions.act_window">
+        <field name="name">Registro de Impersonaciones</field>
+        <field name="res_model">user.switcher.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_user_switcher_log_search"/>
+        <field name="context">{'search_default_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No hay registros de impersonación aún
+            </p>
+            <p>
+                Cuando un administrador acceda al perfil de otro usuario,
+                aparecerá aquí el registro de auditoría.
+            </p>
+        </field>
+    </record>
+</odoo>

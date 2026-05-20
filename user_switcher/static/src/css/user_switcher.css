@@ -1,0 +1,151 @@
+/* ===================================================
+   User Switcher Module - Estilos
+   Módulo de Impersonación de Usuarios para Odoo 17
+   =================================================== */
+
+/* Banner de impersonación en el systray */
+.o_user_switcher_banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #1c1917;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    animation: pulse_warning 2s ease-in-out infinite;
+    max-width: 450px;
+    margin: 0 4px;
+}
+
+@keyframes pulse_warning {
+    0%, 100% { box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4); }
+    50% { box-shadow: 0 2px 16px rgba(245, 158, 11, 0.7); }
+}
+
+.o_user_switcher_banner_icon {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.o_user_switcher_banner_text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.o_user_switcher_separator {
+    margin: 0 4px;
+    opacity: 0.6;
+}
+
+.o_user_switcher_restore_btn {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: #1c1917;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.o_user_switcher_restore_btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.o_user_switcher_restore_btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Diálogo de confirmación de cambio */
+.o_user_switcher_dialog {
+    padding: 24px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.o_user_switcher_dialog_header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    color: #d97706;
+}
+
+.o_user_switcher_dialog_header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1c1917;
+}
+
+.o_user_switcher_dialog_body {
+    margin-bottom: 24px;
+    line-height: 1.6;
+    color: #374151;
+}
+
+.o_user_switcher_warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #92400e;
+}
+
+.o_user_switcher_warning .fa {
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: #d97706;
+}
+
+.o_user_switcher_dialog_footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+/* Botón en el formulario de usuarios */
+.o_form_view .btn-warning[name="%(user_switcher.action_switch_to_user)d"] {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border-color: #b45309;
+    color: white;
+    font-weight: 600;
+}
+
+/* Badge de estado en las listas */
+.badge.text-bg-warning {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+    border: 1px solid #fcd34d;
+}
+
+.badge.text-bg-success {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+    border: 1px solid #6ee7b7;
+}
+
+/* Responsive: ocultar texto en móvil */
+@media (max-width: 768px) {
+    .o_user_switcher_banner_text {
+        display: none;
+    }
+
+    .o_user_switcher_banner {
+        padding: 4px 8px;
+    }
+}

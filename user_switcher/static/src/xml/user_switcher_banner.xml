@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <!-- Banner de impersonación activa (aparece en el systray) -->
+    <t t-name="user_switcher.ImpersonationBanner">
+        <t t-if="state.isImpersonating">
+            <div class="o_user_switcher_banner">
+                <span class="o_user_switcher_banner_icon">🔑</span>
+                <span class="o_user_switcher_banner_text">
+                    Impersonando: <strong t-esc="state.currentUser?.name"/>
+                    <span class="o_user_switcher_separator"> | </span>
+                    Admin: <em t-esc="state.originalAdmin?.name"/>
+                </span>
+                <button
+                    class="o_user_switcher_restore_btn"
+                    t-on-click="restoreSession"
+                    t-att-disabled="state.isLoading">
+                    <t t-if="state.isLoading">
+                        <i class="fa fa-spinner fa-spin"/> Restaurando...
+                    </t>
+                    <t t-else="">
+                        <i class="fa fa-sign-out"/> Volver como Admin
+                    </t>
+                </button>
+            </div>
+        </t>
+    </t>
+
+    <!-- Diálogo de confirmación para cambio de usuario -->
+    <t t-name="user_switcher.SwitchUserAction">
+        <div class="o_user_switcher_dialog">
+            <div class="o_user_switcher_dialog_header">
+                <i class="fa fa-user-secret fa-2x"/>
+                <h3>Acceder como Usuario</h3>
+            </div>
+            <div class="o_user_switcher_dialog_body">
+                <p>
+                    Estás a punto de acceder al perfil de este usuario.
+                    Tu sesión de administrador quedará almacenada y podrás recuperarla en cualquier momento.
+                </p>
+                <div class="o_user_switcher_warning">
+                    <i class="fa fa-exclamation-triangle"/>
+                    <strong>Aviso:</strong> Esta acción queda registrada en el log de auditoría.
+                </div>
+            </div>
+            <div class="o_user_switcher_dialog_footer">
+                <button class="btn btn-warning btn-lg" t-on-click="onConfirm">
+                    <i class="fa fa-sign-in"/> Confirmar Acceso
+                </button>
+                <button class="btn btn-secondary" t-on-click="onCancel">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </t>
+
+</templates>
